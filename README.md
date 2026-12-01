@@ -14,7 +14,15 @@ The interface screenshots use an illustrated hand and example Chrome profiles.
 
 ## Start
 
-1. Run from source using the steps below, or build and open `release/PalmCadence/PalmCadence.exe`. Keep the `_internal` folder beside the executable when moving a build.
+On a 64-bit Windows 10 or 11 PC with Git installed, paste this into **Command Prompt**. Run it from the folder where you want to keep PalmCadence.
+
+```bat
+git clone https://github.com/Advaita-expo/palmcadence.git && cd /d palmcadence && Run-PalmCadence.cmd
+```
+
+On first launch the script installs the dependencies, downloads both models, and builds the speech helper. If Python 3.13 with Tcl/Tk is missing, the script uses WinGet to install it for your Windows user. Allow a few minutes for the first setup. For later launches, run `Run-PalmCadence.cmd` from the same folder or double-click it.
+
+1. Wait for the PalmCadence window to open.
 2. Click **Start hands**. The large camera preview appears as soon as the webcam sends video. Wait for hand tracking to finish loading, then show your whole hand and move your palm slightly.
 3. Relax your fingers or lower your hand to reposition. Open your hand again to continue moving from the same cursor location.
 4. Press **Ctrl + Alt + F9** to pause from another app, or click **Pause** in PalmCadence. **Stop camera** turns off the webcam.

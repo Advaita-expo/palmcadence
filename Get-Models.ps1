@@ -1,5 +1,20 @@
 $ErrorActionPreference = 'Stop'
 $assets = Join-Path $PSScriptRoot 'assets'
+
+function Get-ModelHash([string]$Path) {
+    $hash = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try {
+            return [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-', '')
+        } finally {
+            $stream.Dispose()
+        }
+    } finally {
+        $hash.Dispose()
+    }
+}
+
 $models = @(
     @{
         File = 'hand_landmarker.task'
@@ -15,13 +30,13 @@ $models = @(
 foreach ($model in $models) {
     $destination = Join-Path $assets $model.File
     if ((Test-Path -LiteralPath $destination) -and
-        (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -eq $model.Hash) {
+        (Get-ModelHash $destination) -eq $model.Hash) {
         continue
     }
     $temporary = "$destination.download"
     try {
         & curl.exe --fail --location --retry 2 --output $temporary $model.Url
-        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $temporary -Algorithm SHA256).Hash -ne $model.Hash) {
+        if ($LASTEXITCODE -ne 0 -or (Get-ModelHash $temporary) -ne $model.Hash) {
             throw "Could not verify $($model.File)."
         }
         Move-Item -LiteralPath $temporary -Destination $destination -Force
