@@ -1,0 +1,8 @@
+.venv/
+.build/
+__pycache__/
+release/
+assets/PalmCadenceSpeech.exe
+assets/ggml-small.en-q5_1.bin
+assets/hand_landmarker.task
+assets/*.download
